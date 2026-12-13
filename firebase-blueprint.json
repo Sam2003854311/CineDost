@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "MediaTitle": {
+      "title": "MediaTitle",
+      "description": "A movie or series entry in the CinePulse streaming catalog.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Display title (1-120 chars)." },
+        "synopsis": { "type": "string", "description": "Plot synopsis (1-1500 chars)." },
+        "mediaType": { "type": "string", "enum": ["MOVIE", "SERIES"] },
+        "genre": { "type": "string", "description": "Primary genre label." },
+        "language": { "type": "string", "description": "Primary audio language." },
+        "releaseYear": { "type": "integer", "description": "Release year (1900-2100)." },
+        "durationMinutes": { "type": "integer", "description": "Runtime in minutes (1-600)." },
+        "ageRating": { "type": "string", "description": "Content rating badge (e.g. U/A 13+)." },
+        "ratingScore": { "type": "number", "description": "Viewer rating 0.0-10.0." },
+        "vipRequired": { "type": "boolean", "description": "Whether title carries VIP badge." },
+        "featured": { "type": "boolean", "description": "Whether title appears in Hero Spotlight carousel." },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "posterUrl": { "type": "string", "description": "Remote portrait poster image URL or empty string." },
+        "backdropUrl": { "type": "string", "description": "Remote landscape backdrop URL or empty string." },
+        "streamUrl": { "type": "string", "description": "Playable MP4 or HLS video stream URL." },
+        "localArtworkKey": { "type": "string", "description": "Optional bundled drawable artwork key." },
+        "castList": { "type": "array", "description": "Up to 12 principal cast names." },
+        "createdBy": { "type": "string", "description": "Admin UID that created the record." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "title", "synopsis", "mediaType", "genre", "language", "releaseYear",
+        "durationMinutes", "ageRating", "ratingScore", "vipRequired", "featured",
+        "status", "posterUrl", "backdropUrl", "streamUrl", "createdBy",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "An individual episode belonging to a SERIES title.",
+      "type": "object",
+      "properties": {
+        "seasonNumber": { "type": "integer", "description": "Season number (1-50)." },
+        "episodeNumber": { "type": "integer", "description": "Episode number (1-500)." },
+        "episodeTitle": { "type": "string", "description": "Episode title (1-120 chars)." },
+        "synopsis": { "type": "string", "description": "Episode summary (0-1000 chars)." },
+        "durationMinutes": { "type": "integer", "description": "Episode runtime in minutes (1-300)." },
+        "streamUrl": { "type": "string", "description": "Playable MP4 or HLS stream URL." },
+        "thumbnailUrl": { "type": "string", "description": "Optional episode thumbnail URL." },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdBy": { "type": "string", "description": "Admin UID." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "seasonNumber", "episodeNumber", "episodeTitle", "synopsis",
+        "durationMinutes", "streamUrl", "thumbnailUrl", "status",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "CuratedCollection": {
+      "title": "CuratedCollection",
+      "description": "Admin-configured home rail or curated showcase collection.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Rail heading (1-80 chars)." },
+        "subtitle": { "type": "string", "description": "Optional rail subtitle (0-160 chars)." },
+        "genreFilter": { "type": "string", "description": "Genre filter key or empty for all." },
+        "sortOrder": { "type": "integer", "description": "Display priority order (0-100)." },
+        "active": { "type": "boolean", "description": "Whether visible on user Home feed." },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subtitle", "genreFilter", "sortOrder", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Viewer profile preferences scoped strictly to the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Reference to a saved title in a user's watchlist.",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleId", "addedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Playback progress and resume position for a title or episode.",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "positionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleId", "episodeId", "positionMs", "durationMs", "completed", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized CinePulse Admin UID record.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "note": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "note", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/titles/{titleId}": {
+      "schema": { "$ref": "#/entities/MediaTitle" },
+      "description": "Streaming movies and series catalog managed by admins."
+    },
+    "/titles/{titleId}/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "Season and episode catalog under a series title."
+    },
+    "/curated_collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/CuratedCollection" },
+      "description": "Admin-managed curated home rails."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and language preferences."
+    },
+    "/users/{userId}/watchlist/{titleId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User's personal watchlist."
+    },
+    "/users/{userId}/watch_history/{titleId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "User's continue watching resume positions."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "RBAC admin registry."
+    }
+  }
+}

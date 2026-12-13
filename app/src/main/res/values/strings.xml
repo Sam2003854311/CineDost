@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">CinePulse</string>
+    <string name="tagline">Cinema, Series &amp; Live Originals</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_watchlist">My Space</string>
+    <string name="nav_admin">Admin</string>
+    <string name="watch_now">Watch Now</string>
+    <string name="resume_watching">Resume</string>
+    <string name="add_to_watchlist">Watchlist</string>
+    <string name="added_to_watchlist">In Watchlist</string>
+    <string name="vip_badge">VIP</string>
+    <string name="free_badge">FREE</string>
+    <string name="admin_studio">Admin Studio</string>
+    <string name="sign_out">Sign Out</string>
+</resources>
